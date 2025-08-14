@@ -1,0 +1,10 @@
+12:27:27 **** Build of configuration Debug for project 20250627_test ****
+make -j16 all 
+arm-none-eabi-size  20250627_test.elf 
+   text	   data	    bss	    dec	    hex	filename
+  23460	     92	   2332	  25884	   651c	20250627_test.elf
+Finished building: default.size.stdout
+ 
+
+12:27:27 Build Finished. 0 errors, 0 warnings. (took 260ms)
+

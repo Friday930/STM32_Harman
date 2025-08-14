@@ -1,0 +1,243 @@
+16:40:12 **** Build of configuration Debug for project 20250620_HW ****
+make -j16 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f411retx.d" -MT"Startup/startup_stm32f411retx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f411retx.o" "../Startup/startup_stm32f411retx.s"
+arm-none-eabi-gcc "../Src/driver/TIM/TIM.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/driver/TIM/TIM.d" -MT"Src/driver/TIM/TIM.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/driver/TIM/TIM.o"
+arm-none-eabi-gcc "../Src/driver/SystemClock/SystemClock.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/driver/SystemClock/SystemClock.d" -MT"Src/driver/SystemClock/SystemClock.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/driver/SystemClock/SystemClock.o"
+arm-none-eabi-gcc "../Src/driver/SysTick/SysTick.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/driver/SysTick/SysTick.d" -MT"Src/driver/SysTick/SysTick.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/driver/SysTick/SysTick.o"
+arm-none-eabi-gcc "../Src/driver/Stopwatch/StopWatch.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/driver/Stopwatch/StopWatch.d" -MT"Src/driver/Stopwatch/StopWatch.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/driver/Stopwatch/StopWatch.o"
+arm-none-eabi-gcc "../Src/driver/LedBar/LedBar.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/driver/LedBar/LedBar.d" -MT"Src/driver/LedBar/LedBar.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/driver/LedBar/LedBar.o"
+arm-none-eabi-gcc "../Src/driver/GPIO/GPIO.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/driver/GPIO/GPIO.d" -MT"Src/driver/GPIO/GPIO.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/driver/GPIO/GPIO.o"
+arm-none-eabi-gcc "../Src/driver/FND/FND.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/driver/FND/FND.d" -MT"Src/driver/FND/FND.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/driver/FND/FND.o"
+arm-none-eabi-gcc "../Src/driver/Clock/Clock.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/driver/Clock/Clock.d" -MT"Src/driver/Clock/Clock.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/driver/Clock/Clock.o"
+arm-none-eabi-gcc "../Src/driver/Button/Button.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/driver/Button/Button.d" -MT"Src/driver/Button/Button.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/driver/Button/Button.o"
+arm-none-eabi-gcc "../Src/ap/ap_main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/ap/ap_main.d" -MT"Src/ap/ap_main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/ap/ap_main.o"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F411RETx -c -I../Inc -I"C:/STM32_Harman/20250620_HW/Src/driver/Button" -I"C:/STM32_Harman/20250620_HW/Src/driver/Clock" -I"C:/STM32_Harman/20250620_HW/Src/driver/FND" -I"C:/STM32_Harman/20250620_HW/Src/driver/GPIO" -I"C:/STM32_Harman/20250620_HW/Src/driver/LedBar" -I"C:/STM32_Harman/20250620_HW/Src/driver/Stopwatch" -I"C:/STM32_Harman/20250620_HW/Src/driver/SystemClock" -I"C:/STM32_Harman/20250620_HW/Src/driver/SysTick" -I"C:/STM32_Harman/20250620_HW/Src/driver/TIM" -I"C:/STM32_Harman/20250620_HW/Src/ap" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+In file included from ../Src/driver/TIM/TIM.h:12,
+                 from ../Src/driver/TIM/TIM.c:8:
+../Inc/stm32f4xx.h:174:2: error: #error "Please select first the target STM32F4xx device used in your application (in stm32f4xx.h file)"
+  174 | #error "Please select first the target STM32F4xx device used in your application (in stm32f4xx.h file)"
+      |  ^~~~~
+../Src/driver/TIM/TIM.h:14:15: error: unknown type name 'TIM_TypeDef'
+   14 | void TIM_Init(TIM_TypeDef *TIMx, uint32_t psc, uint32_t arr);
+      |               ^~~~~~~~~~~
+../Src/driver/TIM/TIM.h:15:19: error: unknown type name 'TIM_TypeDef'
+   15 | void TIM_CntStart(TIM_TypeDef *TIMx);
+      |                   ^~~~~~~~~~~
+../Src/driver/TIM/TIM.h:16:18: error: unknown type name 'TIM_TypeDef'
+   16 | void TIM_CntStop(TIM_TypeDef *TIMx);
+      |                  ^~~~~~~~~~~
+../Src/driver/TIM/TIM.h:17:19: error: unknown type name 'TIM_TypeDef'
+   17 | void TIM_UIEnable(TIM_TypeDef *TIMx);
+      |                   ^~~~~~~~~~~
+../Src/driver/TIM/TIM.h:18:20: error: unknown type name 'TIM_TypeDef'
+   18 | void TIM_UIDisable(TIM_TypeDef *TIMx);
+      |                    ^~~~~~~~~~~
+../Src/driver/TIM/TIM.h:19:22: error: unknown type name 'TIM_TypeDef'
+   19 | uint32_t TIM_ReadCNT(TIM_TypeDef *TIMx);
+      |                      ^~~~~~~~~~~
+../Src/driver/TIM/TIM.h:20:19: error: unknown type name 'TIM_TypeDef'
+   20 | void TIM_WriteCNT(TIM_TypeDef *TIMx, uint32_t cnt);
+      |                   ^~~~~~~~~~~
+In file included from ../Src/driver/SysTick/SysTick.h:11,
+                 from ../Src/driver/SysTick/SysTick.c:8:
+../Inc/stm32f4xx.h:174:2: error: #error "Please select first the target STM32F4xx device used in your application (in stm32f4xx.h file)"
+  174 | #error "Please select first the target STM32F4xx device used in your application (in stm32f4xx.h file)"
+      |  ^~~~~
+../Src/driver/TIM/TIM.h:21:22: error: unknown type name 'TIM_TypeDef'
+   21 | uint32_t TIM_ReadPSC(TIM_TypeDef *TIMx);
+      |                      ^~~~~~~~~~~
+../Src/driver/TIM/TIM.h:22:19: error: unknown type name 'TIM_TypeDef'
+   22 | void TIM_WritePSC(TIM_TypeDef *TIMx, uint32_t psc);
+      |                   ^~~~~~~~~~~
+../Src/driver/TIM/TIM.h:23:22: error: unknown type name 'TIM_TypeDef'
+   23 | uint32_t TIM_ReadARR(TIM_TypeDef *TIMx);
+      |                      ^~~~~~~~~~~
+../Src/driver/TIM/TIM.h:24:19: error: unknown type name 'TIM_TypeDef'
+   24 | void TIM_WriteARR(TIM_TypeDef *TIMx, uint32_t arr);
+      |                   ^~~~~~~~~~~
+../Src/driver/TIM/TIM.h:25:22: error: unknown type name 'TIM_TypeDef'
+   25 | void TIM_ClearUIFlag(TIM_TypeDef *TIMx);
+      |                      ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:10:15: error: unknown type name 'TIM_TypeDef'
+   10 | void TIM_Init(TIM_TypeDef *TIMx, uint32_t psc, uint32_t arr){
+      |               ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:16:19: error: unknown type name 'TIM_TypeDef'
+   16 | void TIM_CntStart(TIM_TypeDef *TIMx){
+      |                   ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:20:18: error: unknown type name 'TIM_TypeDef'
+   20 | void TIM_CntStop(TIM_TypeDef *TIMx){
+      |                  ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:24:19: error: unknown type name 'TIM_TypeDef'
+   24 | void TIM_UIEnable(TIM_TypeDef *TIMx){
+      |                   ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:28:20: error: unknown type name 'TIM_TypeDef'
+   28 | void TIM_UIDisable(TIM_TypeDef *TIMx){
+      |                    ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:32:22: error: unknown type name 'TIM_TypeDef'
+   32 | uint32_t TIM_ReadCNT(TIM_TypeDef *TIMx){
+      |                      ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:36:19: error: unknown type name 'TIM_TypeDef'
+   36 | void TIM_WriteCNT(TIM_TypeDef *TIMx, uint32_t cnt){
+      |                   ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:40:22: error: unknown type name 'TIM_TypeDef'
+   40 | uint32_t TIM_ReadPSC(TIM_TypeDef *TIMx){
+      |                      ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:44:19: error: unknown type name 'TIM_TypeDef'
+   44 | void TIM_WritePSC(TIM_TypeDef *TIMx, uint32_t psc){
+      |                   ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:48:22: error: unknown type name 'TIM_TypeDef'
+   48 | uint32_t TIM_ReadARR(TIM_TypeDef *TIMx){
+      |                      ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:52:19: error: unknown type name 'TIM_TypeDef'
+   52 | void TIM_WriteARR(TIM_TypeDef *TIMx, uint32_t arr){
+      |                   ^~~~~~~~~~~
+../Src/driver/TIM/TIM.c:56:22: error: unknown type name 'TIM_TypeDef'
+   56 | void TIM_ClearUIFlag(TIM_TypeDef *TIMx){
+      |                      ^~~~~~~~~~~
+../Src/driver/SysTick/SysTick.h:13:1: error: unknown type name 'uint32_t'
+   13 | uint32_t getTick();
+      | ^~~~~~~~
+../Src/driver/SysTick/SysTick.h:12:1: note: 'uint32_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?
+   11 | #include "stm32f4xx.h"
+  +++ |+#include <stdint.h>
+   12 | 
+../Src/driver/SysTick/SysTick.c:10:1: error: unknown type name 'TIM_TypeDef'
+   10 | TIM_TypeDef *hTickTim;
+      | ^~~~~~~~~~~
+../Src/driver/SysTick/SysTick.c:11:8: error: unknown type name 'uint32_t'
+   11 | static uint32_t tick = 0;
+      |        ^~~~~~~~
+../Src/driver/SysTick/SysTick.c:14:1: error: unknown type name 'uint32_t'
+   14 | uint32_t getTick(){
+      | ^~~~~~~~
+../Src/driver/SysTick/SysTick.c:9:1: note: 'uint32_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?
+    8 | #include "SysTick.h"
+  +++ |+#include <stdint.h>
+    9 | 
+../Src/driver/SysTick/SysTick.c: In function 'SysTick_Start':
+../Src/driver/SysTick/SysTick.c:23:17: error: request for member 'CR1' in something not a structure or union
+   23 |         hTickTim->CR1 |= (1U << 0);
+      |                 ^~
+../Src/driver/SysTick/SysTick.c: In function 'SysTick_Stop':
+../Src/driver/SysTick/SysTick.c:27:17: error: request for member 'CR1' in something not a structure or union
+   27 |         hTickTim->CR1 &= ~(1U << 0);
+      |                 ^~
+make: *** [Src/driver/SysTick/subdir.mk:19: Src/driver/SysTick/SysTick.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Src/driver/TIM/subdir.mk:19: Src/driver/TIM/TIM.o] Error 1
+In file included from ../Src/driver/FND/FND.h:12,
+                 from ../Src/driver/FND/FND.c:8:
+../Inc/stm32f4xx.h:174:2: error: #error "Please select first the target STM32F4xx device used in your application (in stm32f4xx.h file)"
+  174 | #error "Please select first the target STM32F4xx device used in your application (in stm32f4xx.h file)"
+      |  ^~~~~
+../Src/driver/Clock/Clock.c:13:9: error: unknown type name 'GPIO_TypeDef'
+   13 |         GPIO_TypeDef *GPIOx;
+      |         ^~~~~~~~~~~~
+../Src/driver/Clock/Clock.c:14:9: error: unknown type name 'uint32_t'
+   14 |         uint32_t pinNum;
+      |         ^~~~~~~~
+../Src/driver/Clock/Clock.c:18:18: error: 'GPIOA' undeclared here (not in a function)
+   18 |                 {GPIOA, 12},
+      |                  ^~~~~
+../Src/driver/Clock/Clock.c:19:18: error: 'GPIOC' undeclared here (not in a function)
+   19 |                 {GPIOC, 5},
+      |                  ^~~~~
+../Src/driver/Clock/Clock.c:26:18: error: 'GPIOB' undeclared here (not in a function)
+   26 |                 {GPIOB, 12},
+      |                  ^~~~~
+../Src/driver/Clock/Clock.c:38:29: error: unknown type name 'uint16_t'
+   38 | static void Clock_DispDigit(uint16_t digit);
+      |                             ^~~~~~~~
+../Src/driver/Clock/Clock.c:9:1: note: 'uint16_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?
+    8 | #include "Clock.h"
+  +++ |+#include <stdint.h>
+    9 | 
+../Src/driver/Clock/Clock.c:40:8: error: unknown type name 'uint16_t'
+   40 | static uint16_t clkDispNum = 0; // fnd main data
+      |        ^~~~~~~~
+../Src/driver/Clock/Clock.c: In function 'FND_Init':
+../Src/driver/Clock/Clock.c:44:17: warning: implicit declaration of function 'GPIO_Init' [-Wimplicit-function-declaration]
+   44 |                 GPIO_Init(fndDigitCom[i].GPIOx, fndDigitCom[i].pinNum, OUTPUT);
+      |                 ^~~~~~~~~
+../Src/driver/Clock/Clock.c:44:27: error: 'fndDigitCom' undeclared (first use in this function); did you mean 'clkDigitCom'?
+   44 |                 GPIO_Init(fndDigitCom[i].GPIOx, fndDigitCom[i].pinNum, OUTPUT);
+      |                           ^~~~~~~~~~~
+      |                           clkDigitCom
+../Src/driver/Clock/Clock.c:44:27: note: each undeclared identifier is reported only once for each function it appears in
+../Src/driver/Clock/Clock.c:44:72: error: 'OUTPUT' undeclared (first use in this function)
+   44 |                 GPIO_Init(fndDigitCom[i].GPIOx, fndDigitCom[i].pinNum, OUTPUT);
+      |                                                                        ^~~~~~
+../Src/driver/Clock/Clock.c:47:27: error: 'fndPin' undeclared (first use in this function)
+   47 |                 GPIO_Init(fndPin[i].GPIOx, fndPin[i].pinNum, OUTPUT);
+      |                           ^~~~~~
+../Src/driver/Clock/Clock.c: At top level:
+../Src/driver/Clock/Clock.c:52:22: error: unknown type name 'uint16_t'
+   52 | void Clock_WriteData(uint16_t data){
+      |                      ^~~~~~~~
+../Src/driver/Clock/Clock.c:52:22: note: 'uint16_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?
+../Src/driver/Clock/Clock.c:57:1: error: unknown type name 'uint16_t'
+   57 | uint16_t Clock_ReadData(){
+      | ^~~~~~~~
+../Src/driver/Clock/Clock.c:57:1: note: 'uint16_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?
+../Src/driver/Clock/Clock.c: In function 'Clock_DispData':
+../Src/driver/Clock/Clock.c:69:17: warning: implicit declaration of function 'FND_DispOffAll'; did you mean 'Clock_DispOffAll'? [-Wimplicit-function-declaration]
+   69 |                 FND_DispOffAll();
+      |                 ^~~~~~~~~~~~~~
+      |                 Clock_DispOffAll
+../Src/driver/Clock/Clock.c:70:17: warning: implicit declaration of function 'FND_DispDigit' [-Wimplicit-function-declaration]
+   70 |                 FND_DispDigit(clkDispNum%10);
+      |                 ^~~~~~~~~~~~~
+../Src/driver/Clock/Clock.c:71:17: warning: implicit declaration of function 'FND_DispOn' [-Wimplicit-function-declaration]
+   71 |                 FND_DispOn(digitPos);
+      |                 ^~~~~~~~~~
+../Src/driver/Clock/Clock.c: In function 'Clock_DispOn':
+../Src/driver/Clock/Clock.c:95:9: warning: implicit declaration of function 'GPIO_WritePin' [-Wimplicit-function-declaration]
+   95 |         GPIO_WritePin(clkDigitCom[fndPos].GPIOx, clkDigitCom[fndPos].pinNum, PIN_SET);
+      |         ^~~~~~~~~~~~~
+../Src/driver/Clock/Clock.c:95:78: error: 'PIN_SET' undeclared (first use in this function)
+   95 |         GPIO_WritePin(clkDigitCom[fndPos].GPIOx, clkDigitCom[fndPos].pinNum, PIN_SET);
+      |                                                                              ^~~~~~~
+../Src/driver/Clock/Clock.c: In function 'Clock_DispOffAll':
+../Src/driver/Clock/Clock.c:100:76: error: 'PIN_RESET' undeclared (first use in this function)
+  100 |                 GPIO_WritePin(clkDigitCom[i].GPIOx, clkDigitCom[i].pinNum, PIN_RESET);
+      |                                                                            ^~~~~~~~~
+../Src/driver/Clock/Clock.c: At top level:
+../Src/driver/Clock/Clock.c:104:22: error: unknown type name 'uint16_t'
+  104 | void Clock_DispDigit(uint16_t digit){
+      |                      ^~~~~~~~
+../Src/driver/Clock/Clock.c:104:22: note: 'uint16_t' is defined in header '<stdint.h>'; did you forget to '#include <stdint.h>'?
+../Src/driver/Clock/Clock.c:98:6: warning: 'Clock_DispOffAll' defined but not used [-Wunused-function]
+   98 | void Clock_DispOffAll(){
+      |      ^~~~~~~~~~~~~~~~
+../Src/driver/Clock/Clock.c:93:6: warning: 'Clock_DispOn' defined but not used [-Wunused-function]
+   93 | void Clock_DispOn(int fndPos){
+      |      ^~~~~~~~~~~~
+make: *** [Src/driver/FND/subdir.mk:19: Src/driver/FND/FND.o] Error 1
+make: *** [Src/driver/Clock/subdir.mk:19: Src/driver/Clock/Clock.o] Error 1
+In file included from C:/STM32_Harman/20250620_HW/Src/driver/FND/FND.h:12,
+                 from ../Src/ap/ap_main.h:15,
+                 from ../Src/ap/ap_main.c:8:
+../Inc/stm32f4xx.h:174:2: error: #error "Please select first the target STM32F4xx device used in your application (in stm32f4xx.h file)"
+  174 | #error "Please select first the target STM32F4xx device used in your application (in stm32f4xx.h file)"
+      |  ^~~~~
+../Src/ap/ap_main.c: In function 'ap_main':
+../Src/ap/ap_main.c:25:21: warning: unused variable 'led_state' [-Wunused-variable]
+   25 |         led_state_t led_state = OFF;
+      |                     ^~~~~~~~~
+../Src/ap/ap_main.c:23:17: warning: unused variable 'data' [-Wunused-variable]
+   23 |         uint8_t data = 1;
+      |                 ^~~~
+In file included from C:/STM32_Harman/20250620_HW/Src/driver/FND/FND.h:12,
+                 from C:/STM32_Harman/20250620_HW/Src/ap/ap_main.h:15,
+                 from ../Src/main.c:20:
+../Inc/stm32f4xx.h:174:2: error: #error "Please select first the target STM32F4xx device used in your application (in stm32f4xx.h file)"
+  174 | #error "Please select first the target STM32F4xx device used in your application (in stm32f4xx.h file)"
+      |  ^~~~~
+make: *** [Src/ap/subdir.mk:19: Src/ap/ap_main.o] Error 1
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+
+16:40:13 Build Failed. 57 errors, 9 warnings. (took 555ms)
+

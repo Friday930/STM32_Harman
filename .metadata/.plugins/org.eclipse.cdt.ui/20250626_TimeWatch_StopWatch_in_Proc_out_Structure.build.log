@@ -1,0 +1,10 @@
+12:32:00 **** Incremental Build of configuration Debug for project 20250626_TimeWatch_StopWatch_in_Proc_out_Structure ****
+make -j16 all 
+arm-none-eabi-size  20250626_TimeWatch_StopWatch_in_Proc_out_Structure.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21104	    124	   2036	  23264	   5ae0	20250626_TimeWatch_StopWatch_in_Proc_out_Structure.elf
+Finished building: default.size.stdout
+ 
+
+12:32:00 Build Finished. 0 errors, 0 warnings. (took 338ms)
+

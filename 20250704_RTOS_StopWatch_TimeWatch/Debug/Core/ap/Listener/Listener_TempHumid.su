@@ -1,0 +1,2 @@
+../Core/ap/Listener/Listener_TempHumid.c:11:6:Listener_TempHumidInit	4	static
+../Core/ap/Listener/Listener_TempHumid.c:15:6:Listener_TempHumidExcute	4	static

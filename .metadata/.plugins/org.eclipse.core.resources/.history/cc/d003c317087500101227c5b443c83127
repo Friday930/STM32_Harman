@@ -1,0 +1,11 @@
+../Core/driver/dfp_mini/dfp_mini.c:22:17:make_checksum	2
+../Core/driver/dfp_mini/dfp_mini.c:29:6:send_cmd	1
+../Core/driver/dfp_mini/dfp_mini.c:88:6:dfp_init	1
+../Core/driver/dfp_mini/dfp_mini.c:109:6:dfp_playTrack	1
+../Core/driver/dfp_mini/dfp_mini.c:114:6:dfp_playFolder	1
+../Core/driver/dfp_mini/dfp_mini.c:119:6:dfp_setVolume	2
+../Core/driver/dfp_mini/dfp_mini.c:124:6:dfp_pause	1
+../Core/driver/dfp_mini/dfp_mini.c:130:6:dfp_playback	1
+../Core/driver/dfp_mini/dfp_mini.c:136:6:dfp_stop	1
+../Core/driver/dfp_mini/dfp_mini.c:142:6:dfp_volumeup	1
+../Core/driver/dfp_mini/dfp_mini.c:148:6:dfp_volumedown	1

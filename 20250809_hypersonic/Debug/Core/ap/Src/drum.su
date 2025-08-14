@@ -1,0 +1,2 @@
+../Core/ap/Src/drum.c:9:6:Drum_Init	8	static
+../Core/ap/Src/drum.c:16:6:Drum_CheckDistance	16	static

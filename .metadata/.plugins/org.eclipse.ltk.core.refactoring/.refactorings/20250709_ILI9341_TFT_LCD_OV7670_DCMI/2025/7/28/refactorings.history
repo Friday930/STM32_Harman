@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;20250709_ILI9341_TFT_LCD_OV7670_DCMI/20250708_ILI9341_TFT_LCD.ioc&apos; to &apos;20250709_ILI9341_TFT_LCD_OV7670_DCMI.ioc&apos;" description="Rename resource &apos;20250708_ILI9341_TFT_LCD.ioc&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="20250708_ILI9341_TFT_LCD.ioc" name="20250709_ILI9341_TFT_LCD_OV7670_DCMI.ioc" stamp="1752025569921" updateReferences="true"/>
+</session>

@@ -1,0 +1,10 @@
+21:53:23 **** Incremental Build of configuration Debug for project 20250809_hypersonic ****
+make -j16 all 
+arm-none-eabi-size  20250809_hypersonic.elf 
+   text	   data	    bss	    dec	    hex	filename
+  20656	     92	   2460	  23208	   5aa8	20250809_hypersonic.elf
+Finished building: default.size.stdout
+ 
+
+21:53:23 Build Finished. 0 errors, 0 warnings. (took 193ms)
+

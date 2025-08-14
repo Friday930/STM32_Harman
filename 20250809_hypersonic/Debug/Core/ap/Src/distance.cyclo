@@ -1,0 +1,15 @@
+../Core/ap/Src/distance.c:35:13:delay_us	2
+../Core/ap/Src/distance.c:40:6:Distance_Init	1
+../Core/ap/Src/distance.c:111:6:Distance_SendTrigger1	1
+../Core/ap/Src/distance.c:128:6:Distance_SendTrigger2	1
+../Core/ap/Src/distance.c:144:6:Distance_SendTrigger3	1
+../Core/ap/Src/distance.c:160:6:Distance_SendTrigger4	1
+../Core/ap/Src/distance.c:176:5:Distance_Read1	2
+../Core/ap/Src/distance.c:185:5:Distance_Read2	2
+../Core/ap/Src/distance.c:194:5:Distance_Read3	2
+../Core/ap/Src/distance.c:203:5:Distance_Read4	2
+../Core/ap/Src/distance.c:214:10:Distance_GetValue1	1
+../Core/ap/Src/distance.c:219:10:Distance_GetValue2	1
+../Core/ap/Src/distance.c:229:6:Distance_TimerCallback	45
+../Core/ap/Src/distance.c:405:10:Distance_GetValue3	1
+../Core/ap/Src/distance.c:410:10:Distance_GetValue4	1

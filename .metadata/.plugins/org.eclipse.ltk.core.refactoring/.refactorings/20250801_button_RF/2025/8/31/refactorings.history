@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;20250801_button_RF/20250726_hypersonic.ioc&apos; to &apos;20250801_button_RF.ioc&apos;" description="Rename resource &apos;20250726_hypersonic.ioc&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="20250726_hypersonic.ioc" name="20250801_button_RF.ioc" stamp="1754034172166" updateReferences="true"/>
+</session>

@@ -1,0 +1,9 @@
+../Core/ap/Src/distance.c:31:13:delay_us	24	static
+../Core/ap/Src/distance.c:36:6:Distance_Init	32	static
+../Core/ap/Src/distance.c:76:13:Distance_SendTrigger1	8	static
+../Core/ap/Src/distance.c:93:13:Distance_SendTrigger2	8	static
+../Core/ap/Src/distance.c:109:5:Distance_Read1	4	static
+../Core/ap/Src/distance.c:118:5:Distance_Read2	4	static
+../Core/ap/Src/distance.c:127:10:Distance_GetValue1	4	static
+../Core/ap/Src/distance.c:132:10:Distance_GetValue2	4	static
+../Core/ap/Src/distance.c:142:6:Distance_TimerCallback	40	static

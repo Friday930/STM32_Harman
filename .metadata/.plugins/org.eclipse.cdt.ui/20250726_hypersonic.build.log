@@ -1,0 +1,25 @@
+19:11:18 **** Incremental Build of configuration Debug for project 20250726_hypersonic ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/ap/Src/ap_main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I"C:/STM32_Harman/20250726_hypersonic/Core/ap/Inc" -I"C:/STM32_Harman/20250726_hypersonic/Core/ap/Src" -I"C:/STM32_Harman/20250726_hypersonic/Core/driver/Button" -I"C:/STM32_Harman/20250726_hypersonic/Core/driver/Buzzer" -I"C:/STM32_Harman/20250726_hypersonic/Core/driver/FND" -I"C:/STM32_Harman/20250726_hypersonic/Core/driver/LCD" -I"C:/STM32_Harman/20250726_hypersonic/Core/driver/LedBar" -I"C:/STM32_Harman/20250726_hypersonic/Core/driver/dfp_mini" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/ap/Src/ap_main.d" -MT"Core/ap/Src/ap_main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/ap/Src/ap_main.o"
+In file included from C:/STM32_Harman/20250726_hypersonic/Core/ap/Inc/ap_main.h:12,
+                 from ../Core/ap/Src/ap_main.c:9:
+C:/STM32_Harman/20250726_hypersonic/Core/ap/Inc/Distance.h:25:13: warning: 'Distance_SendTrigger1' declared 'static' but never defined [-Wunused-function]
+   25 | static void Distance_SendTrigger1(void);
+      |             ^~~~~~~~~~~~~~~~~~~~~
+C:/STM32_Harman/20250726_hypersonic/Core/ap/Inc/Distance.h:26:13: warning: 'Distance_SendTrigger2' declared 'static' but never defined [-Wunused-function]
+   26 | static void Distance_SendTrigger2(void);
+      |             ^~~~~~~~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "20250726_hypersonic.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\STM32_Harman\20250726_hypersonic\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="20250726_hypersonic.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: 20250726_hypersonic.elf
+ 
+arm-none-eabi-size  20250726_hypersonic.elf 
+arm-none-eabi-objdump -h -S 20250726_hypersonic.elf  > "20250726_hypersonic.list"
+   text	   data	    bss	    dec	    hex	filename
+  21688	     96	   2400	  24184	   5e78	20250726_hypersonic.elf
+Finished building: default.size.stdout
+ 
+Finished building: 20250726_hypersonic.list
+ 
+
+19:11:18 Build Finished. 0 errors, 2 warnings. (took 724ms)
+

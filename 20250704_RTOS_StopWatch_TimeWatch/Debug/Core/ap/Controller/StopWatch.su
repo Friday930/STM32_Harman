@@ -1,0 +1,6 @@
+../Core/ap/Controller/StopWatch.c:5:6:StopWatch_Init	16	static
+../Core/ap/Controller/StopWatch.c:19:6:StopWatch_Excute	16	static
+../Core/ap/Controller/StopWatch.c:42:6:StopWatch_Stop	24	static
+../Core/ap/Controller/StopWatch.c:59:6:StopWatch_Run	32	static
+../Core/ap/Controller/StopWatch.c:83:6:StopWatch_Clear	16	static
+../Core/ap/Controller/StopWatch.c:98:6:StopWatch_IncTimeCallBack	8	static

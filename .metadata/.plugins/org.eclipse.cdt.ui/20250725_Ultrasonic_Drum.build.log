@@ -1,0 +1,10 @@
+18:34:55 **** Incremental Build of configuration Debug for project 20250725_Ultrasonic_Drum ****
+make -j16 all 
+arm-none-eabi-size  20250725_Ultrasonic_Drum.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24868	    100	  18548	  43516	   a9fc	20250725_Ultrasonic_Drum.elf
+Finished building: default.size.stdout
+ 
+
+18:34:55 Build Finished. 0 errors, 0 warnings. (took 251ms)
+

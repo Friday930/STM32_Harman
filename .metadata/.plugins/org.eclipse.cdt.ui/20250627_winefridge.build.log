@@ -1,0 +1,31 @@
+11:25:50 **** Incremental Build of configuration Debug for project 20250627_winefridge ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/driver/DHT11/DHT11.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/driver/DHT11/DHT11.d" -MT"Core/driver/DHT11/DHT11.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/driver/DHT11/DHT11.o"
+../Core/driver/DHT11/DHT11.c: In function 'DHT11_main':
+../Core/driver/DHT11/DHT11.c:15:36: warning: variable 'd_Tmp' set but not used [-Wunused-but-set-variable]
+   15 |         uint8_t i_RH, d_RH, i_Tmp, d_Tmp;
+      |                                    ^~~~~
+../Core/driver/DHT11/DHT11.c:15:23: warning: variable 'd_RH' set but not used [-Wunused-but-set-variable]
+   15 |         uint8_t i_RH, d_RH, i_Tmp, d_Tmp;
+      |                       ^~~~
+../Core/driver/DHT11/DHT11.c: In function 'DHT11_processing':
+../Core/driver/DHT11/DHT11.c:42:36: warning: variable 'd_Tmp' set but not used [-Wunused-but-set-variable]
+   42 |         uint8_t i_RH, d_RH, i_Tmp, d_Tmp;
+      |                                    ^~~~~
+../Core/driver/DHT11/DHT11.c:42:23: warning: variable 'd_RH' set but not used [-Wunused-but-set-variable]
+   42 |         uint8_t i_RH, d_RH, i_Tmp, d_Tmp;
+      |                       ^~~~
+arm-none-eabi-gcc -o "20250627_winefridge.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\STM32_Harman\20250627_winefridge\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="20250627_winefridge.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: 20250627_winefridge.elf
+ 
+arm-none-eabi-size  20250627_winefridge.elf 
+arm-none-eabi-objdump -h -S 20250627_winefridge.elf  > "20250627_winefridge.list"
+   text	   data	    bss	    dec	    hex	filename
+  16000	     12	   1940	  17952	   4620	20250627_winefridge.elf
+Finished building: default.size.stdout
+ 
+Finished building: 20250627_winefridge.list
+ 
+
+11:25:51 Build Finished. 0 errors, 4 warnings. (took 541ms)
+

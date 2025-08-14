@@ -1,0 +1,3 @@
+../Src/driver/FND/fnd.c:143:6:FND_Init	16	static
+../Src/driver/FND/fnd.c:166:9:FND_Font	24	static
+../Src/driver/FND/fnd.c:187:6:FND_DisplayNumber	40	static

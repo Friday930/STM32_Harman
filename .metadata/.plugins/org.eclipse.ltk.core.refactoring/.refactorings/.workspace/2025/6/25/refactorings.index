@@ -1,0 +1,5 @@
+1750218722591	Delete resource '20250618_GPIO_Baremetal/Inc/core_cm4.h'
+1750218724792	Delete resource '20250618_GPIO_Baremetal/Inc/stm32f4xx.h'
+1750218726732	Delete resource '20250618_GPIO_Baremetal/Inc/system_stm32f4xx.h'
+1750223183649	Delete resource '20250618_GPIO_Baremetal/driver'
+1750304869285	Delete resource '20250619_button_led/Src/driver/Button/External_Button.c'

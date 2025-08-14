@@ -1,0 +1,4 @@
+../Src/driver/SysTick/SysTick.c:17:10:getTick	4	static
+../Src/driver/SysTick/SysTick.c:21:6:incTick	4	static
+../Src/driver/SysTick/SysTick.c:25:6:SysTick_Start	4	static
+../Src/driver/SysTick/SysTick.c:29:6:SysTick_Stop	4	static

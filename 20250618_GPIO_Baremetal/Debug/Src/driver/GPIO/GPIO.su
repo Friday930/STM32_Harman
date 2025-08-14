@@ -1,0 +1,4 @@
+../Src/driver/GPIO/GPIO.c:10:6:GPIO_Init	24	static
+../Src/driver/GPIO/GPIO.c:19:6:GPIO_WritePin	24	static
+../Src/driver/GPIO/GPIO.c:27:10:GPIO_ReadPin	16	static
+../Src/driver/GPIO/GPIO.c:31:6:GPIO_Toggle	16	static

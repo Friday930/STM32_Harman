@@ -1,0 +1,4 @@
+../Core/ap/Src/humidity.c:14:6:Humidity_Init	8	static
+../Core/ap/Src/humidity.c:18:5:Humidity_Read	16	static
+../Core/ap/Src/humidity.c:24:9:Humidity_GetTemperature	4	static
+../Core/ap/Src/humidity.c:28:9:Humidity_GetHumidity	4	static

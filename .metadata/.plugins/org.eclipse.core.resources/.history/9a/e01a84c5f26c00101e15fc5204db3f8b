@@ -1,0 +1,73 @@
+/*
+ * drum.c
+ *
+ *  Created on: Jul 29, 2025
+ *      Author: kccistc
+ */
+
+#include "drum.h"
+
+// 이전 거리 값 저장
+static uint16_t prev_distance1 = 100;
+static uint16_t prev_distance2 = 100;
+
+// 디바운스 타이머
+static uint32_t debounce_timer1 = 0;
+static uint32_t debounce_timer2 = 0;
+
+void Drum_Init(void){
+	// DFPlayer Mini 초기화
+	dfp_init(15);
+}
+
+void Drum_CheckDistance(void){
+	uint16_t distance1 = Distance_GetValue1();
+	uint16_t distance2 = Distance_GetValue2();
+
+//	if (distance1 <= DRUM_TRIGGER_DISTANCE && debounce_timer1 == 0) {
+//		send_cmd(0x03, 1);
+//		debounce_timer1 = 500;
+//	}
+//
+//	if (distance2 <= DRUM_TRIGGER_DISTANCE && debounce_timer2 == 0) {
+//		send_cmd(0x03, 2);
+//		debounce_timer2 = 500;
+//	}
+
+    // 센서1: DRUM_TRIGGER_DISTANCE cm 이내로 가까워지면 트리거
+    if (distance1 <= DRUM_TRIGGER_DISTANCE && prev_distance1 > DRUM_TRIGGER_DISTANCE && debounce_timer1 == 0) {
+        if (debounce_timer1 == 0) {
+        	send_cmd(0x16, 0);  // 이전 재생 정지
+        	HAL_Delay(1);
+            send_cmd(0x03, 14);  // 001.mp3 재생
+            debounce_timer1 = 500;
+
+            // 디버깅: LCD에 재생 표시 (Presenter에 특별한 값 전달)
+            // 이건 나중에 추가하고 일단 확인만
+        }
+    }
+
+    // 센서2: DRUM_TRIGGER_DISTANCE cm 이내로 가까워지면 트리거
+    if (distance2 <= DRUM_TRIGGER_DISTANCE && prev_distance2 > DRUM_TRIGGER_DISTANCE && debounce_timer2 == 0) {
+        if (debounce_timer2 == 0) {
+        	send_cmd(0x16, 0);  // 이전 재생 정지
+        	HAL_Delay(1);
+            send_cmd(0x03, 15);  // 001.mp3 재생
+            debounce_timer2 = 500;
+
+            // 디버깅: LCD에 재생 표시 (Presenter에 특별한 값 전달)
+            // 이건 나중에 추가하고 일단 확인만
+        }
+    }
+
+	if (debounce_timer1 > 0) {
+		debounce_timer1--;
+	}
+
+	if (debounce_timer2 > 0) {
+		debounce_timer2--;
+	}
+
+	prev_distance1 = distance1;
+	prev_distance2 = distance2;
+}

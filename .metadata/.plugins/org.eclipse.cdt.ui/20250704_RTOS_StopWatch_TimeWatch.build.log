@@ -1,0 +1,79 @@
+17:58:49 **** Incremental Build of configuration Debug for project 20250704_RTOS_StopWatch_TimeWatch ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/ap/Model/Model_TimeWatch.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/Button" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/LedBar" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/LCD" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/FND" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Controller" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Listener" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Model" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Presenter" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/ap/Model/Model_TimeWatch.d" -MT"Core/ap/Model/Model_TimeWatch.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/ap/Model/Model_TimeWatch.o"
+arm-none-eabi-gcc "../Core/ap/Listener/Listener_StopWatch.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/Button" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/LedBar" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/LCD" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/FND" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Controller" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Listener" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Model" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Presenter" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/ap/Listener/Listener_StopWatch.d" -MT"Core/ap/Listener/Listener_StopWatch.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/ap/Listener/Listener_StopWatch.o"
+arm-none-eabi-gcc "../Core/ap/Listener/Listener_TimeWatch.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/Button" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/LedBar" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/LCD" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/driver/FND" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Controller" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Listener" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Model" -I"C:/STM32_Harman/20250704_RTOS_StopWatch_TimeWatch/Core/ap/Presenter" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/ap/Listener/Listener_TimeWatch.d" -MT"Core/ap/Listener/Listener_TimeWatch.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/ap/Listener/Listener_TimeWatch.o"
+In file included from ../Core/ap/Model/Model_TimeWatch.h:12,
+                 from ../Core/ap/Model/Model_TimeWatch.c:9:
+../Core/ap/Model/Model_TimeWatch.c: In function 'Model_TimeWatchInit':
+../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h:785:2: error: 'os_messageQ_def_timeWatchEventQueue' undeclared (first use in this function); did you mean 'os_mailQ_def_timeWatchEventQueue'?
+  785 | &os_messageQ_def_##name
+      |  ^~~~~~~~~~~~~~~~
+../Core/ap/Model/Model_TimeWatch.c:21:49: note: in expansion of macro 'osMessageQ'
+   21 |          timeWatchEventMsgBox = osMessageCreate(osMessageQ(timeWatchEventQueue), NULL);
+      |                                                 ^~~~~~~~~~
+../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h:785:2: note: each undeclared identifier is reported only once for each function it appears in
+  785 | &os_messageQ_def_##name
+      |  ^~~~~~~~~~~~~~~~
+../Core/ap/Model/Model_TimeWatch.c:21:49: note: in expansion of macro 'osMessageQ'
+   21 |          timeWatchEventMsgBox = osMessageCreate(osMessageQ(timeWatchEventQueue), NULL);
+      |                                                 ^~~~~~~~~~
+make: *** [Core/ap/Model/subdir.mk:31: Core/ap/Model/Model_TimeWatch.o] Error 1
+make: *** Waiting for unfinished jobs....
+../Core/ap/Listener/Listener_TimeWatch.c:11:1: error: unknown type name 'Button_Handler_t'
+   11 | Button_Handler_t hbtnTimeModify;
+      | ^~~~~~~~~~~~~~~~
+../Core/ap/Listener/Listener_TimeWatch.c:12:1: error: unknown type name 'Button_Handler_t'
+   12 | Button_Handler_t hbtnTimeSet;
+      | ^~~~~~~~~~~~~~~~
+../Core/ap/Listener/Listener_TimeWatch.c: In function 'Listener_TimeWatchInit':
+../Core/ap/Listener/Listener_TimeWatch.c:17:9: warning: implicit declaration of function 'Button_Init' [-Wimplicit-function-declaration]
+   17 |         Button_Init(&hbtnTimeModify, GPIOB, GPIO_PIN_3);
+      |         ^~~~~~~~~~~
+../Core/ap/Listener/Listener_TimeWatch.c:17:38: error: 'GPIOB' undeclared (first use in this function)
+   17 |         Button_Init(&hbtnTimeModify, GPIOB, GPIO_PIN_3);
+      |                                      ^~~~~
+../Core/ap/Listener/Listener_TimeWatch.c:17:38: note: each undeclared identifier is reported only once for each function it appears in
+../Core/ap/Listener/Listener_TimeWatch.c:17:45: error: 'GPIO_PIN_3' undeclared (first use in this function)
+   17 |         Button_Init(&hbtnTimeModify, GPIOB, GPIO_PIN_3);
+      |                                             ^~~~~~~~~~
+../Core/ap/Listener/Listener_TimeWatch.c:18:35: error: 'GPIOA' undeclared (first use in this function)
+   18 |         Button_Init(&hbtnTimeSet, GPIOA, GPIO_PIN_10);
+      |                                   ^~~~~
+../Core/ap/Listener/Listener_TimeWatch.c:18:42: error: 'GPIO_PIN_10' undeclared (first use in this function)
+   18 |         Button_Init(&hbtnTimeSet, GPIOA, GPIO_PIN_10);
+      |                                          ^~~~~~~~~~~
+../Core/ap/Listener/Listener_TimeWatch.c: In function 'Listener_TimeWatch_CheckButton':
+../Core/ap/Listener/Listener_TimeWatch.c:27:12: warning: implicit declaration of function 'Button_GetState' [-Wimplicit-function-declaration]
+   27 |         if(Button_GetState(&hbtnTimeModify) == ACT_RELEASED){
+      |            ^~~~~~~~~~~~~~~
+../Core/ap/Listener/Listener_TimeWatch.c:27:48: error: 'ACT_RELEASED' undeclared (first use in this function)
+   27 |         if(Button_GetState(&hbtnTimeModify) == ACT_RELEASED){
+      |                                                ^~~~~~~~~~~~
+../Core/ap/Listener/Listener_TimeWatch.c:28:30: error: 'timeWatchEventMsgBox' undeclared (first use in this function)
+   28 |                 osMessagePut(timeWatchEventMsgBox, EVENT_TIME_MODIFY, 0);  //QUEUE에 투입
+      |                              ^~~~~~~~~~~~~~~~~~~~
+../Core/ap/Listener/Listener_TimeWatch.c:28:52: error: 'EVENT_TIME_MODIFY' undeclared (first use in this function)
+   28 |                 osMessagePut(timeWatchEventMsgBox, EVENT_TIME_MODIFY, 0);  //QUEUE에 투입
+      |                                                    ^~~~~~~~~~~~~~~~~
+../Core/ap/Listener/Listener_TimeWatch.c:31:52: error: 'EVENT_TIME_SET' undeclared (first use in this function)
+   31 |                 osMessagePut(timeWatchEventMsgBox, EVENT_TIME_SET, 0);  //QUEUE에 투입
+      |                                                    ^~~~~~~~~~~~~~
+make: *** [Core/ap/Listener/subdir.mk:31: Core/ap/Listener/Listener_TimeWatch.o] Error 1
+../Core/ap/Listener/Listener_StopWatch.c: In function 'Listener_StopWatch_CheckButton':
+../Core/ap/Listener/Listener_StopWatch.c:25:30: error: 'stopWatchEventMsgBox' undeclared (first use in this function); did you mean 'timeWatchEventMsgBox'?
+   25 |                 osMessagePut(stopWatchEventMsgBox, EVENT_RUN_STOP, 0);  //QUEUE에 투입
+      |                              ^~~~~~~~~~~~~~~~~~~~
+      |                              timeWatchEventMsgBox
+../Core/ap/Listener/Listener_StopWatch.c:25:30: note: each undeclared identifier is reported only once for each function it appears in
+../Core/ap/Listener/Listener_StopWatch.c:25:52: error: 'EVENT_RUN_STOP' undeclared (first use in this function)
+   25 |                 osMessagePut(stopWatchEventMsgBox, EVENT_RUN_STOP, 0);  //QUEUE에 투입
+      |                                                    ^~~~~~~~~~~~~~
+../Core/ap/Listener/Listener_StopWatch.c:28:52: error: 'EVENT_CLEAR' undeclared (first use in this function)
+   28 |                 osMessagePut(stopWatchEventMsgBox, EVENT_CLEAR, 0);  //QUEUE에 투입
+      |                                                    ^~~~~~~~~~~
+make: *** [Core/ap/Listener/subdir.mk:31: Core/ap/Listener/Listener_StopWatch.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+
+17:58:50 Build Failed. 18 errors, 2 warnings. (took 341ms)
+

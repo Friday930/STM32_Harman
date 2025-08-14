@@ -1,0 +1,10 @@
+14:37:43 **** Incremental Build of configuration Debug for project 250725_DFPlayer_Test ****
+make -j16 all 
+arm-none-eabi-size  250725_DFPlayer_Test.elf 
+   text	   data	    bss	    dec	    hex	filename
+  13988	     92	   2116	  16196	   3f44	250725_DFPlayer_Test.elf
+Finished building: default.size.stdout
+ 
+
+14:37:43 Build Finished. 0 errors, 0 warnings. (took 181ms)
+

@@ -1,0 +1,2 @@
+../Core/driver/DHT11/DHT11.c:11:5:DHT11_init	24	static
+../Core/driver/DHT11/DHT11.c:22:5:DHT11_read	56	static

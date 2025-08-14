@@ -1,0 +1,867 @@
+
+20250619_button_led.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   00000198  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000004f0  08000198  08000198  00001198  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  08000688  08000688  00002040  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  08000688  08000688  00002040  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  08000688  08000688  00002040  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  08000688  08000688  00002040  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  08000688  08000688  00001688  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  0800068c  0800068c  0000168c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000040  20000000  08000690  00002000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .bss          00000040  20000040  080006d0  00002040  2**2
+                  ALLOC
+ 10 ._user_heap_stack 00000600  20000080  080006d0  00002080  2**0
+                  ALLOC
+ 11 .ARM.attributes 00000030  00000000  00000000  00002040  2**0
+                  CONTENTS, READONLY
+ 12 .debug_info   00000d7e  00000000  00000000  00002070  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 13 .debug_abbrev 00000721  00000000  00000000  00002dee  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_aranges 00000120  00000000  00000000  00003510  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_rnglists 000000b6  00000000  00000000  00003630  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_macro  0000cbef  00000000  00000000  000036e6  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_line   00001ec2  00000000  00000000  000102d5  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_str    00048986  00000000  00000000  00012197  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .comment      00000043  00000000  00000000  0005ab1d  2**0
+                  CONTENTS, READONLY
+ 20 .debug_frame  00000254  00000000  00000000  0005ab60  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 21 .debug_line_str 0000004d  00000000  00000000  0005adb4  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+08000198 <__do_global_dtors_aux>:
+ 8000198:	b510      	push	{r4, lr}
+ 800019a:	4c05      	ldr	r4, [pc, #20]	@ (80001b0 <__do_global_dtors_aux+0x18>)
+ 800019c:	7823      	ldrb	r3, [r4, #0]
+ 800019e:	b933      	cbnz	r3, 80001ae <__do_global_dtors_aux+0x16>
+ 80001a0:	4b04      	ldr	r3, [pc, #16]	@ (80001b4 <__do_global_dtors_aux+0x1c>)
+ 80001a2:	b113      	cbz	r3, 80001aa <__do_global_dtors_aux+0x12>
+ 80001a4:	4804      	ldr	r0, [pc, #16]	@ (80001b8 <__do_global_dtors_aux+0x20>)
+ 80001a6:	f3af 8000 	nop.w
+ 80001aa:	2301      	movs	r3, #1
+ 80001ac:	7023      	strb	r3, [r4, #0]
+ 80001ae:	bd10      	pop	{r4, pc}
+ 80001b0:	20000040 	.word	0x20000040
+ 80001b4:	00000000 	.word	0x00000000
+ 80001b8:	08000670 	.word	0x08000670
+
+080001bc <frame_dummy>:
+ 80001bc:	b508      	push	{r3, lr}
+ 80001be:	4b03      	ldr	r3, [pc, #12]	@ (80001cc <frame_dummy+0x10>)
+ 80001c0:	b11b      	cbz	r3, 80001ca <frame_dummy+0xe>
+ 80001c2:	4903      	ldr	r1, [pc, #12]	@ (80001d0 <frame_dummy+0x14>)
+ 80001c4:	4803      	ldr	r0, [pc, #12]	@ (80001d4 <frame_dummy+0x18>)
+ 80001c6:	f3af 8000 	nop.w
+ 80001ca:	bd08      	pop	{r3, pc}
+ 80001cc:	00000000 	.word	0x00000000
+ 80001d0:	20000044 	.word	0x20000044
+ 80001d4:	08000670 	.word	0x08000670
+
+080001d8 <ap_main>:
+Button_Handler_t hBtnOnOff;
+
+typedef enum {OFF, LEFT, RIGHT}led_state_t;
+
+
+int ap_main(){
+ 80001d8:	b580      	push	{r7, lr}
+ 80001da:	b082      	sub	sp, #8
+ 80001dc:	af00      	add	r7, sp, #0
+	uint8_t data = 1;
+ 80001de:	2301      	movs	r3, #1
+ 80001e0:	71fb      	strb	r3, [r7, #7]
+	led_state_t led_state = OFF;
+ 80001e2:	2300      	movs	r3, #0
+ 80001e4:	71bb      	strb	r3, [r7, #6]
+//		LedBar_Write(data);
+//		delay(100);
+//	}
+	while (1){
+
+		switch (led_state) {
+ 80001e6:	79bb      	ldrb	r3, [r7, #6]
+ 80001e8:	2b02      	cmp	r3, #2
+ 80001ea:	d042      	beq.n	8000272 <ap_main+0x9a>
+ 80001ec:	2b02      	cmp	r3, #2
+ 80001ee:	dcfa      	bgt.n	80001e6 <ap_main+0xe>
+ 80001f0:	2b00      	cmp	r3, #0
+ 80001f2:	d002      	beq.n	80001fa <ap_main+0x22>
+ 80001f4:	2b01      	cmp	r3, #1
+ 80001f6:	d018      	beq.n	800022a <ap_main+0x52>
+ 80001f8:	e7f5      	b.n	80001e6 <ap_main+0xe>
+			case OFF:
+				if (Button_GetState(&hBtnLeft) == ACT_PUSHED) {
+ 80001fa:	4830      	ldr	r0, [pc, #192]	@ (80002bc <ap_main+0xe4>)
+ 80001fc:	f000 f8a1 	bl	8000342 <Button_GetState>
+ 8000200:	4603      	mov	r3, r0
+ 8000202:	2b01      	cmp	r3, #1
+ 8000204:	d102      	bne.n	800020c <ap_main+0x34>
+					led_state = LEFT;
+ 8000206:	2301      	movs	r3, #1
+ 8000208:	71bb      	strb	r3, [r7, #6]
+ 800020a:	e007      	b.n	800021c <ap_main+0x44>
+				} else if (Button_GetState(&hBtnRight) == ACT_PUSHED) {
+ 800020c:	482c      	ldr	r0, [pc, #176]	@ (80002c0 <ap_main+0xe8>)
+ 800020e:	f000 f898 	bl	8000342 <Button_GetState>
+ 8000212:	4603      	mov	r3, r0
+ 8000214:	2b01      	cmp	r3, #1
+ 8000216:	d101      	bne.n	800021c <ap_main+0x44>
+					led_state = RIGHT;
+ 8000218:	2302      	movs	r3, #2
+ 800021a:	71bb      	strb	r3, [r7, #6]
+				}
+				LedBar_Write(0x00);
+ 800021c:	2000      	movs	r0, #0
+ 800021e:	f000 f95f 	bl	80004e0 <LedBar_Write>
+				delay(100);
+ 8000222:	2064      	movs	r0, #100	@ 0x64
+ 8000224:	f000 f9b0 	bl	8000588 <delay>
+				break;
+ 8000228:	e047      	b.n	80002ba <ap_main+0xe2>
+			case LEFT:
+				data = (data << 1) | (data >> 7);
+ 800022a:	f997 3007 	ldrsb.w	r3, [r7, #7]
+ 800022e:	005b      	lsls	r3, r3, #1
+ 8000230:	b25a      	sxtb	r2, r3
+ 8000232:	79fb      	ldrb	r3, [r7, #7]
+ 8000234:	09db      	lsrs	r3, r3, #7
+ 8000236:	b2db      	uxtb	r3, r3
+ 8000238:	b25b      	sxtb	r3, r3
+ 800023a:	4313      	orrs	r3, r2
+ 800023c:	b25b      	sxtb	r3, r3
+ 800023e:	71fb      	strb	r3, [r7, #7]
+				if (Button_GetState(&hBtnRight) == ACT_PUSHED) {
+ 8000240:	481f      	ldr	r0, [pc, #124]	@ (80002c0 <ap_main+0xe8>)
+ 8000242:	f000 f87e 	bl	8000342 <Button_GetState>
+ 8000246:	4603      	mov	r3, r0
+ 8000248:	2b01      	cmp	r3, #1
+ 800024a:	d102      	bne.n	8000252 <ap_main+0x7a>
+					led_state = RIGHT;
+ 800024c:	2302      	movs	r3, #2
+ 800024e:	71bb      	strb	r3, [r7, #6]
+ 8000250:	e007      	b.n	8000262 <ap_main+0x8a>
+				} else if (Button_GetState(&hBtnOnOff) == ACT_PUSHED) {
+ 8000252:	481c      	ldr	r0, [pc, #112]	@ (80002c4 <ap_main+0xec>)
+ 8000254:	f000 f875 	bl	8000342 <Button_GetState>
+ 8000258:	4603      	mov	r3, r0
+ 800025a:	2b01      	cmp	r3, #1
+ 800025c:	d101      	bne.n	8000262 <ap_main+0x8a>
+					led_state = OFF;
+ 800025e:	2300      	movs	r3, #0
+ 8000260:	71bb      	strb	r3, [r7, #6]
+				}
+				LedBar_Write(data);
+ 8000262:	79fb      	ldrb	r3, [r7, #7]
+ 8000264:	4618      	mov	r0, r3
+ 8000266:	f000 f93b 	bl	80004e0 <LedBar_Write>
+				delay(100);
+ 800026a:	2064      	movs	r0, #100	@ 0x64
+ 800026c:	f000 f98c 	bl	8000588 <delay>
+				break;
+ 8000270:	e023      	b.n	80002ba <ap_main+0xe2>
+			case RIGHT:
+				data = (data >> 1) | (data << 7);
+ 8000272:	79fb      	ldrb	r3, [r7, #7]
+ 8000274:	085b      	lsrs	r3, r3, #1
+ 8000276:	b2db      	uxtb	r3, r3
+ 8000278:	b25a      	sxtb	r2, r3
+ 800027a:	f997 3007 	ldrsb.w	r3, [r7, #7]
+ 800027e:	01db      	lsls	r3, r3, #7
+ 8000280:	b25b      	sxtb	r3, r3
+ 8000282:	4313      	orrs	r3, r2
+ 8000284:	b25b      	sxtb	r3, r3
+ 8000286:	71fb      	strb	r3, [r7, #7]
+				if (Button_GetState(&hBtnLeft) == ACT_PUSHED) {
+ 8000288:	480c      	ldr	r0, [pc, #48]	@ (80002bc <ap_main+0xe4>)
+ 800028a:	f000 f85a 	bl	8000342 <Button_GetState>
+ 800028e:	4603      	mov	r3, r0
+ 8000290:	2b01      	cmp	r3, #1
+ 8000292:	d102      	bne.n	800029a <ap_main+0xc2>
+					led_state = LEFT;
+ 8000294:	2301      	movs	r3, #1
+ 8000296:	71bb      	strb	r3, [r7, #6]
+ 8000298:	e007      	b.n	80002aa <ap_main+0xd2>
+				} else if (Button_GetState(&hBtnOnOff) == ACT_PUSHED) {
+ 800029a:	480a      	ldr	r0, [pc, #40]	@ (80002c4 <ap_main+0xec>)
+ 800029c:	f000 f851 	bl	8000342 <Button_GetState>
+ 80002a0:	4603      	mov	r3, r0
+ 80002a2:	2b01      	cmp	r3, #1
+ 80002a4:	d101      	bne.n	80002aa <ap_main+0xd2>
+					led_state = OFF;
+ 80002a6:	2300      	movs	r3, #0
+ 80002a8:	71bb      	strb	r3, [r7, #6]
+				}
+				LedBar_Write(data);
+ 80002aa:	79fb      	ldrb	r3, [r7, #7]
+ 80002ac:	4618      	mov	r0, r3
+ 80002ae:	f000 f917 	bl	80004e0 <LedBar_Write>
+				delay(100);
+ 80002b2:	2064      	movs	r0, #100	@ 0x64
+ 80002b4:	f000 f968 	bl	8000588 <delay>
+				break;
+ 80002b8:	bf00      	nop
+		switch (led_state) {
+ 80002ba:	e794      	b.n	80001e6 <ap_main+0xe>
+ 80002bc:	2000005c 	.word	0x2000005c
+ 80002c0:	20000068 	.word	0x20000068
+ 80002c4:	20000074 	.word	0x20000074
+
+080002c8 <ap_init>:
+		}
+	}
+}
+
+void ap_init(){
+ 80002c8:	b580      	push	{r7, lr}
+ 80002ca:	af00      	add	r7, sp, #0
+	SystemClock_Init(); // 초기화
+ 80002cc:	f000 f940 	bl	8000550 <SystemClock_Init>
+	LedBar_Init(); // LED 핀 설정
+ 80002d0:	f000 f8d4 	bl	800047c <LedBar_Init>
+	Button_Init(&hBtnLeft, GPIOB, 5);
+ 80002d4:	2205      	movs	r2, #5
+ 80002d6:	4908      	ldr	r1, [pc, #32]	@ (80002f8 <ap_init+0x30>)
+ 80002d8:	4808      	ldr	r0, [pc, #32]	@ (80002fc <ap_init+0x34>)
+ 80002da:	f000 f817 	bl	800030c <Button_Init>
+	Button_Init(&hBtnRight, GPIOB, 3);
+ 80002de:	2203      	movs	r2, #3
+ 80002e0:	4905      	ldr	r1, [pc, #20]	@ (80002f8 <ap_init+0x30>)
+ 80002e2:	4807      	ldr	r0, [pc, #28]	@ (8000300 <ap_init+0x38>)
+ 80002e4:	f000 f812 	bl	800030c <Button_Init>
+	Button_Init(&hBtnOnOff, GPIOA, 10);
+ 80002e8:	220a      	movs	r2, #10
+ 80002ea:	4906      	ldr	r1, [pc, #24]	@ (8000304 <ap_init+0x3c>)
+ 80002ec:	4806      	ldr	r0, [pc, #24]	@ (8000308 <ap_init+0x40>)
+ 80002ee:	f000 f80d 	bl	800030c <Button_Init>
+}
+ 80002f2:	bf00      	nop
+ 80002f4:	bd80      	pop	{r7, pc}
+ 80002f6:	bf00      	nop
+ 80002f8:	40020400 	.word	0x40020400
+ 80002fc:	2000005c 	.word	0x2000005c
+ 8000300:	20000068 	.word	0x20000068
+ 8000304:	40020000 	.word	0x40020000
+ 8000308:	20000074 	.word	0x20000074
+
+0800030c <Button_Init>:
+
+#include "Button.h"
+
+enum {PUSHED = 0, RELEASED};
+
+void Button_Init(Button_Handler_t *hbtn, GPIO_TypeDef *GPIOx, uint32_t pinNum){
+ 800030c:	b580      	push	{r7, lr}
+ 800030e:	b084      	sub	sp, #16
+ 8000310:	af00      	add	r7, sp, #0
+ 8000312:	60f8      	str	r0, [r7, #12]
+ 8000314:	60b9      	str	r1, [r7, #8]
+ 8000316:	607a      	str	r2, [r7, #4]
+	hbtn->GPIOx = GPIOx;
+ 8000318:	68fb      	ldr	r3, [r7, #12]
+ 800031a:	68ba      	ldr	r2, [r7, #8]
+ 800031c:	601a      	str	r2, [r3, #0]
+	hbtn->pinNum = pinNum;
+ 800031e:	68fb      	ldr	r3, [r7, #12]
+ 8000320:	687a      	ldr	r2, [r7, #4]
+ 8000322:	605a      	str	r2, [r3, #4]
+	hbtn->prevState = RELEASED;
+ 8000324:	68fb      	ldr	r3, [r7, #12]
+ 8000326:	2201      	movs	r2, #1
+ 8000328:	609a      	str	r2, [r3, #8]
+
+	GPIO_Init(hbtn->GPIOx, hbtn->pinNum, INPUT);
+ 800032a:	68fb      	ldr	r3, [r7, #12]
+ 800032c:	6818      	ldr	r0, [r3, #0]
+ 800032e:	68fb      	ldr	r3, [r7, #12]
+ 8000330:	685b      	ldr	r3, [r3, #4]
+ 8000332:	2201      	movs	r2, #1
+ 8000334:	4619      	mov	r1, r3
+ 8000336:	f000 f834 	bl	80003a2 <GPIO_Init>
+}
+ 800033a:	bf00      	nop
+ 800033c:	3710      	adds	r7, #16
+ 800033e:	46bd      	mov	sp, r7
+ 8000340:	bd80      	pop	{r7, pc}
+
+08000342 <Button_GetState>:
+
+button_state_t Button_GetState(Button_Handler_t *hbtn){
+ 8000342:	b580      	push	{r7, lr}
+ 8000344:	b084      	sub	sp, #16
+ 8000346:	af00      	add	r7, sp, #0
+ 8000348:	6078      	str	r0, [r7, #4]
+	uint32_t curState;
+	curState = GPIO_ReadPin(hbtn->GPIOx, hbtn->pinNum); // normal state is high
+ 800034a:	687b      	ldr	r3, [r7, #4]
+ 800034c:	681a      	ldr	r2, [r3, #0]
+ 800034e:	687b      	ldr	r3, [r7, #4]
+ 8000350:	685b      	ldr	r3, [r3, #4]
+ 8000352:	4619      	mov	r1, r3
+ 8000354:	4610      	mov	r0, r2
+ 8000356:	f000 f879 	bl	800044c <GPIO_ReadPin>
+ 800035a:	60f8      	str	r0, [r7, #12]
+
+	if ((hbtn->prevState == RELEASED) && (curState == PUSHED)) { // button released -> pushed
+ 800035c:	687b      	ldr	r3, [r7, #4]
+ 800035e:	689b      	ldr	r3, [r3, #8]
+ 8000360:	2b01      	cmp	r3, #1
+ 8000362:	d10a      	bne.n	800037a <Button_GetState+0x38>
+ 8000364:	68fb      	ldr	r3, [r7, #12]
+ 8000366:	2b00      	cmp	r3, #0
+ 8000368:	d107      	bne.n	800037a <Button_GetState+0x38>
+		delay(2); // debounce code
+ 800036a:	2002      	movs	r0, #2
+ 800036c:	f000 f90c 	bl	8000588 <delay>
+		hbtn->prevState = PUSHED;
+ 8000370:	687b      	ldr	r3, [r7, #4]
+ 8000372:	2200      	movs	r2, #0
+ 8000374:	609a      	str	r2, [r3, #8]
+		return ACT_PUSHED;
+ 8000376:	2301      	movs	r3, #1
+ 8000378:	e00f      	b.n	800039a <Button_GetState+0x58>
+	} else if ((hbtn->prevState == PUSHED) && (curState == RELEASED)) { // button pushed -> released
+ 800037a:	687b      	ldr	r3, [r7, #4]
+ 800037c:	689b      	ldr	r3, [r3, #8]
+ 800037e:	2b00      	cmp	r3, #0
+ 8000380:	d10a      	bne.n	8000398 <Button_GetState+0x56>
+ 8000382:	68fb      	ldr	r3, [r7, #12]
+ 8000384:	2b01      	cmp	r3, #1
+ 8000386:	d107      	bne.n	8000398 <Button_GetState+0x56>
+		delay(2); // debounce code
+ 8000388:	2002      	movs	r0, #2
+ 800038a:	f000 f8fd 	bl	8000588 <delay>
+		hbtn->prevState = RELEASED;
+ 800038e:	687b      	ldr	r3, [r7, #4]
+ 8000390:	2201      	movs	r2, #1
+ 8000392:	609a      	str	r2, [r3, #8]
+		return ACT_RELEASED;
+ 8000394:	2302      	movs	r3, #2
+ 8000396:	e000      	b.n	800039a <Button_GetState+0x58>
+	}
+	return NO_ACT;
+ 8000398:	2300      	movs	r3, #0
+}
+ 800039a:	4618      	mov	r0, r3
+ 800039c:	3710      	adds	r7, #16
+ 800039e:	46bd      	mov	sp, r7
+ 80003a0:	bd80      	pop	{r7, pc}
+
+080003a2 <GPIO_Init>:
+ *      Author: kccistc
+ */
+#include "GPIO.h"
+
+
+void GPIO_Init(GPIO_TypeDef *GPIOx, uint32_t pinNum, pin_mode_t pinMode){
+ 80003a2:	b480      	push	{r7}
+ 80003a4:	b085      	sub	sp, #20
+ 80003a6:	af00      	add	r7, sp, #0
+ 80003a8:	60f8      	str	r0, [r7, #12]
+ 80003aa:	60b9      	str	r1, [r7, #8]
+ 80003ac:	4613      	mov	r3, r2
+ 80003ae:	71fb      	strb	r3, [r7, #7]
+	if (pinMode == OUTPUT) {
+ 80003b0:	79fb      	ldrb	r3, [r7, #7]
+ 80003b2:	2b00      	cmp	r3, #0
+ 80003b4:	d115      	bne.n	80003e2 <GPIO_Init+0x40>
+		GPIOx->MODER |= (0x01U << (pinNum*2));
+ 80003b6:	68fb      	ldr	r3, [r7, #12]
+ 80003b8:	681a      	ldr	r2, [r3, #0]
+ 80003ba:	68bb      	ldr	r3, [r7, #8]
+ 80003bc:	005b      	lsls	r3, r3, #1
+ 80003be:	2101      	movs	r1, #1
+ 80003c0:	fa01 f303 	lsl.w	r3, r1, r3
+ 80003c4:	431a      	orrs	r2, r3
+ 80003c6:	68fb      	ldr	r3, [r7, #12]
+ 80003c8:	601a      	str	r2, [r3, #0]
+		GPIOx->MODER &= ~(0x02U << (pinNum*2));
+ 80003ca:	68fb      	ldr	r3, [r7, #12]
+ 80003cc:	681a      	ldr	r2, [r3, #0]
+ 80003ce:	68bb      	ldr	r3, [r7, #8]
+ 80003d0:	005b      	lsls	r3, r3, #1
+ 80003d2:	2102      	movs	r1, #2
+ 80003d4:	fa01 f303 	lsl.w	r3, r1, r3
+ 80003d8:	43db      	mvns	r3, r3
+ 80003da:	401a      	ands	r2, r3
+ 80003dc:	68fb      	ldr	r3, [r7, #12]
+ 80003de:	601a      	str	r2, [r3, #0]
+	} else {
+		GPIOx->MODER &= ~(0x03U << (pinNum*2));
+	}
+}
+ 80003e0:	e00a      	b.n	80003f8 <GPIO_Init+0x56>
+		GPIOx->MODER &= ~(0x03U << (pinNum*2));
+ 80003e2:	68fb      	ldr	r3, [r7, #12]
+ 80003e4:	681a      	ldr	r2, [r3, #0]
+ 80003e6:	68bb      	ldr	r3, [r7, #8]
+ 80003e8:	005b      	lsls	r3, r3, #1
+ 80003ea:	2103      	movs	r1, #3
+ 80003ec:	fa01 f303 	lsl.w	r3, r1, r3
+ 80003f0:	43db      	mvns	r3, r3
+ 80003f2:	401a      	ands	r2, r3
+ 80003f4:	68fb      	ldr	r3, [r7, #12]
+ 80003f6:	601a      	str	r2, [r3, #0]
+}
+ 80003f8:	bf00      	nop
+ 80003fa:	3714      	adds	r7, #20
+ 80003fc:	46bd      	mov	sp, r7
+ 80003fe:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000402:	4770      	bx	lr
+
+08000404 <GPIO_WritePin>:
+
+void GPIO_WritePin(GPIO_TypeDef *GPIOx, uint32_t pinNum, pin_state_t pinState){
+ 8000404:	b480      	push	{r7}
+ 8000406:	b085      	sub	sp, #20
+ 8000408:	af00      	add	r7, sp, #0
+ 800040a:	60f8      	str	r0, [r7, #12]
+ 800040c:	60b9      	str	r1, [r7, #8]
+ 800040e:	4613      	mov	r3, r2
+ 8000410:	71fb      	strb	r3, [r7, #7]
+	if (pinState == PIN_SET){
+ 8000412:	79fb      	ldrb	r3, [r7, #7]
+ 8000414:	2b01      	cmp	r3, #1
+ 8000416:	d109      	bne.n	800042c <GPIO_WritePin+0x28>
+		GPIOx->ODR |= (1U << pinNum);
+ 8000418:	68fb      	ldr	r3, [r7, #12]
+ 800041a:	695a      	ldr	r2, [r3, #20]
+ 800041c:	2101      	movs	r1, #1
+ 800041e:	68bb      	ldr	r3, [r7, #8]
+ 8000420:	fa01 f303 	lsl.w	r3, r1, r3
+ 8000424:	431a      	orrs	r2, r3
+ 8000426:	68fb      	ldr	r3, [r7, #12]
+ 8000428:	615a      	str	r2, [r3, #20]
+	} else {
+		GPIOx->ODR &= ~(1U << pinNum);
+	}
+}
+ 800042a:	e009      	b.n	8000440 <GPIO_WritePin+0x3c>
+		GPIOx->ODR &= ~(1U << pinNum);
+ 800042c:	68fb      	ldr	r3, [r7, #12]
+ 800042e:	695a      	ldr	r2, [r3, #20]
+ 8000430:	2101      	movs	r1, #1
+ 8000432:	68bb      	ldr	r3, [r7, #8]
+ 8000434:	fa01 f303 	lsl.w	r3, r1, r3
+ 8000438:	43db      	mvns	r3, r3
+ 800043a:	401a      	ands	r2, r3
+ 800043c:	68fb      	ldr	r3, [r7, #12]
+ 800043e:	615a      	str	r2, [r3, #20]
+}
+ 8000440:	bf00      	nop
+ 8000442:	3714      	adds	r7, #20
+ 8000444:	46bd      	mov	sp, r7
+ 8000446:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 800044a:	4770      	bx	lr
+
+0800044c <GPIO_ReadPin>:
+
+uint32_t GPIO_ReadPin(GPIO_TypeDef *GPIOx, uint32_t pinNum){
+ 800044c:	b480      	push	{r7}
+ 800044e:	b083      	sub	sp, #12
+ 8000450:	af00      	add	r7, sp, #0
+ 8000452:	6078      	str	r0, [r7, #4]
+ 8000454:	6039      	str	r1, [r7, #0]
+	return ((GPIOx->IDR & (1U << pinNum)) ? 1 : 0);
+ 8000456:	687b      	ldr	r3, [r7, #4]
+ 8000458:	691a      	ldr	r2, [r3, #16]
+ 800045a:	2101      	movs	r1, #1
+ 800045c:	683b      	ldr	r3, [r7, #0]
+ 800045e:	fa01 f303 	lsl.w	r3, r1, r3
+ 8000462:	4013      	ands	r3, r2
+ 8000464:	2b00      	cmp	r3, #0
+ 8000466:	bf14      	ite	ne
+ 8000468:	2301      	movne	r3, #1
+ 800046a:	2300      	moveq	r3, #0
+ 800046c:	b2db      	uxtb	r3, r3
+}
+ 800046e:	4618      	mov	r0, r3
+ 8000470:	370c      	adds	r7, #12
+ 8000472:	46bd      	mov	sp, r7
+ 8000474:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000478:	4770      	bx	lr
+	...
+
+0800047c <LedBar_Init>:
+		{GPIOC, 0},
+		{GPIOC, 2},
+		{GPIOC, 3}
+};
+
+void LedBar_Init(){
+ 800047c:	b580      	push	{r7, lr}
+ 800047e:	af00      	add	r7, sp, #0
+
+	GPIO_Init(GPIOA, 0, OUTPUT);
+ 8000480:	2200      	movs	r2, #0
+ 8000482:	2100      	movs	r1, #0
+ 8000484:	4813      	ldr	r0, [pc, #76]	@ (80004d4 <LedBar_Init+0x58>)
+ 8000486:	f7ff ff8c 	bl	80003a2 <GPIO_Init>
+	GPIO_Init(GPIOA, 1, OUTPUT);
+ 800048a:	2200      	movs	r2, #0
+ 800048c:	2101      	movs	r1, #1
+ 800048e:	4811      	ldr	r0, [pc, #68]	@ (80004d4 <LedBar_Init+0x58>)
+ 8000490:	f7ff ff87 	bl	80003a2 <GPIO_Init>
+	GPIO_Init(GPIOA, 4, OUTPUT);
+ 8000494:	2200      	movs	r2, #0
+ 8000496:	2104      	movs	r1, #4
+ 8000498:	480e      	ldr	r0, [pc, #56]	@ (80004d4 <LedBar_Init+0x58>)
+ 800049a:	f7ff ff82 	bl	80003a2 <GPIO_Init>
+	GPIO_Init(GPIOB, 0, OUTPUT);
+ 800049e:	2200      	movs	r2, #0
+ 80004a0:	2100      	movs	r1, #0
+ 80004a2:	480d      	ldr	r0, [pc, #52]	@ (80004d8 <LedBar_Init+0x5c>)
+ 80004a4:	f7ff ff7d 	bl	80003a2 <GPIO_Init>
+	GPIO_Init(GPIOC, 0, OUTPUT);
+ 80004a8:	2200      	movs	r2, #0
+ 80004aa:	2100      	movs	r1, #0
+ 80004ac:	480b      	ldr	r0, [pc, #44]	@ (80004dc <LedBar_Init+0x60>)
+ 80004ae:	f7ff ff78 	bl	80003a2 <GPIO_Init>
+	GPIO_Init(GPIOC, 1, OUTPUT);
+ 80004b2:	2200      	movs	r2, #0
+ 80004b4:	2101      	movs	r1, #1
+ 80004b6:	4809      	ldr	r0, [pc, #36]	@ (80004dc <LedBar_Init+0x60>)
+ 80004b8:	f7ff ff73 	bl	80003a2 <GPIO_Init>
+	GPIO_Init(GPIOC, 2, OUTPUT);
+ 80004bc:	2200      	movs	r2, #0
+ 80004be:	2102      	movs	r1, #2
+ 80004c0:	4806      	ldr	r0, [pc, #24]	@ (80004dc <LedBar_Init+0x60>)
+ 80004c2:	f7ff ff6e 	bl	80003a2 <GPIO_Init>
+	GPIO_Init(GPIOC, 3, OUTPUT);
+ 80004c6:	2200      	movs	r2, #0
+ 80004c8:	2103      	movs	r1, #3
+ 80004ca:	4804      	ldr	r0, [pc, #16]	@ (80004dc <LedBar_Init+0x60>)
+ 80004cc:	f7ff ff69 	bl	80003a2 <GPIO_Init>
+
+}
+ 80004d0:	bf00      	nop
+ 80004d2:	bd80      	pop	{r7, pc}
+ 80004d4:	40020000 	.word	0x40020000
+ 80004d8:	40020400 	.word	0x40020400
+ 80004dc:	40020800 	.word	0x40020800
+
+080004e0 <LedBar_Write>:
+
+void LedBar_Write(uint8_t data){
+ 80004e0:	b580      	push	{r7, lr}
+ 80004e2:	b084      	sub	sp, #16
+ 80004e4:	af00      	add	r7, sp, #0
+ 80004e6:	4603      	mov	r3, r0
+ 80004e8:	71fb      	strb	r3, [r7, #7]
+	for (int i = 0; i < 8; i++) {
+ 80004ea:	2300      	movs	r3, #0
+ 80004ec:	60fb      	str	r3, [r7, #12]
+ 80004ee:	e025      	b.n	800053c <LedBar_Write+0x5c>
+		if ((data & (1 << i)) == 0) {
+ 80004f0:	79fa      	ldrb	r2, [r7, #7]
+ 80004f2:	68fb      	ldr	r3, [r7, #12]
+ 80004f4:	fa42 f303 	asr.w	r3, r2, r3
+ 80004f8:	f003 0301 	and.w	r3, r3, #1
+ 80004fc:	2b00      	cmp	r3, #0
+ 80004fe:	d10d      	bne.n	800051c <LedBar_Write+0x3c>
+			GPIO_WritePin(ledbar[i].GPIOx, ledbar[i].pinNum, PIN_RESET);
+ 8000500:	4a12      	ldr	r2, [pc, #72]	@ (800054c <LedBar_Write+0x6c>)
+ 8000502:	68fb      	ldr	r3, [r7, #12]
+ 8000504:	f852 0033 	ldr.w	r0, [r2, r3, lsl #3]
+ 8000508:	4a10      	ldr	r2, [pc, #64]	@ (800054c <LedBar_Write+0x6c>)
+ 800050a:	68fb      	ldr	r3, [r7, #12]
+ 800050c:	00db      	lsls	r3, r3, #3
+ 800050e:	4413      	add	r3, r2
+ 8000510:	685b      	ldr	r3, [r3, #4]
+ 8000512:	2200      	movs	r2, #0
+ 8000514:	4619      	mov	r1, r3
+ 8000516:	f7ff ff75 	bl	8000404 <GPIO_WritePin>
+ 800051a:	e00c      	b.n	8000536 <LedBar_Write+0x56>
+		} else {
+			GPIO_WritePin(ledbar[i].GPIOx, ledbar[i].pinNum, PIN_SET);
+ 800051c:	4a0b      	ldr	r2, [pc, #44]	@ (800054c <LedBar_Write+0x6c>)
+ 800051e:	68fb      	ldr	r3, [r7, #12]
+ 8000520:	f852 0033 	ldr.w	r0, [r2, r3, lsl #3]
+ 8000524:	4a09      	ldr	r2, [pc, #36]	@ (800054c <LedBar_Write+0x6c>)
+ 8000526:	68fb      	ldr	r3, [r7, #12]
+ 8000528:	00db      	lsls	r3, r3, #3
+ 800052a:	4413      	add	r3, r2
+ 800052c:	685b      	ldr	r3, [r3, #4]
+ 800052e:	2201      	movs	r2, #1
+ 8000530:	4619      	mov	r1, r3
+ 8000532:	f7ff ff67 	bl	8000404 <GPIO_WritePin>
+	for (int i = 0; i < 8; i++) {
+ 8000536:	68fb      	ldr	r3, [r7, #12]
+ 8000538:	3301      	adds	r3, #1
+ 800053a:	60fb      	str	r3, [r7, #12]
+ 800053c:	68fb      	ldr	r3, [r7, #12]
+ 800053e:	2b07      	cmp	r3, #7
+ 8000540:	ddd6      	ble.n	80004f0 <LedBar_Write+0x10>
+		}
+	}
+}
+ 8000542:	bf00      	nop
+ 8000544:	bf00      	nop
+ 8000546:	3710      	adds	r7, #16
+ 8000548:	46bd      	mov	sp, r7
+ 800054a:	bd80      	pop	{r7, pc}
+ 800054c:	20000000 	.word	0x20000000
+
+08000550 <SystemClock_Init>:
+ *      Author: kccistc
+ */
+
+#include "SystemClock.h"
+
+void SystemClock_Init(){
+ 8000550:	b480      	push	{r7}
+ 8000552:	af00      	add	r7, sp, #0
+	RCC -> AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
+ 8000554:	4b0b      	ldr	r3, [pc, #44]	@ (8000584 <SystemClock_Init+0x34>)
+ 8000556:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000558:	4a0a      	ldr	r2, [pc, #40]	@ (8000584 <SystemClock_Init+0x34>)
+ 800055a:	f043 0301 	orr.w	r3, r3, #1
+ 800055e:	6313      	str	r3, [r2, #48]	@ 0x30
+	RCC -> AHB1ENR |= RCC_AHB1ENR_GPIOBEN;
+ 8000560:	4b08      	ldr	r3, [pc, #32]	@ (8000584 <SystemClock_Init+0x34>)
+ 8000562:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000564:	4a07      	ldr	r2, [pc, #28]	@ (8000584 <SystemClock_Init+0x34>)
+ 8000566:	f043 0302 	orr.w	r3, r3, #2
+ 800056a:	6313      	str	r3, [r2, #48]	@ 0x30
+	RCC -> AHB1ENR |= RCC_AHB1ENR_GPIOCEN;
+ 800056c:	4b05      	ldr	r3, [pc, #20]	@ (8000584 <SystemClock_Init+0x34>)
+ 800056e:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000570:	4a04      	ldr	r2, [pc, #16]	@ (8000584 <SystemClock_Init+0x34>)
+ 8000572:	f043 0304 	orr.w	r3, r3, #4
+ 8000576:	6313      	str	r3, [r2, #48]	@ 0x30
+
+}
+ 8000578:	bf00      	nop
+ 800057a:	46bd      	mov	sp, r7
+ 800057c:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000580:	4770      	bx	lr
+ 8000582:	bf00      	nop
+ 8000584:	40023800 	.word	0x40023800
+
+08000588 <delay>:
+
+void delay(int loop){
+ 8000588:	b480      	push	{r7}
+ 800058a:	b085      	sub	sp, #20
+ 800058c:	af00      	add	r7, sp, #0
+ 800058e:	6078      	str	r0, [r7, #4]
+	for (int j = 0; j < loop; j++) {
+ 8000590:	2300      	movs	r3, #0
+ 8000592:	60fb      	str	r3, [r7, #12]
+ 8000594:	e00c      	b.n	80005b0 <delay+0x28>
+		for (int i = 0; i < 1000; i++){}
+ 8000596:	2300      	movs	r3, #0
+ 8000598:	60bb      	str	r3, [r7, #8]
+ 800059a:	e002      	b.n	80005a2 <delay+0x1a>
+ 800059c:	68bb      	ldr	r3, [r7, #8]
+ 800059e:	3301      	adds	r3, #1
+ 80005a0:	60bb      	str	r3, [r7, #8]
+ 80005a2:	68bb      	ldr	r3, [r7, #8]
+ 80005a4:	f5b3 7f7a 	cmp.w	r3, #1000	@ 0x3e8
+ 80005a8:	dbf8      	blt.n	800059c <delay+0x14>
+	for (int j = 0; j < loop; j++) {
+ 80005aa:	68fb      	ldr	r3, [r7, #12]
+ 80005ac:	3301      	adds	r3, #1
+ 80005ae:	60fb      	str	r3, [r7, #12]
+ 80005b0:	68fa      	ldr	r2, [r7, #12]
+ 80005b2:	687b      	ldr	r3, [r7, #4]
+ 80005b4:	429a      	cmp	r2, r3
+ 80005b6:	dbee      	blt.n	8000596 <delay+0xe>
+	}
+}
+ 80005b8:	bf00      	nop
+ 80005ba:	bf00      	nop
+ 80005bc:	3714      	adds	r7, #20
+ 80005be:	46bd      	mov	sp, r7
+ 80005c0:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 80005c4:	4770      	bx	lr
+
+080005c6 <main>:
+#include <stdint.h>
+#include "ap_main.h"
+
+
+int main(void)
+{
+ 80005c6:	b580      	push	{r7, lr}
+ 80005c8:	af00      	add	r7, sp, #0
+	ap_init();
+ 80005ca:	f7ff fe7d 	bl	80002c8 <ap_init>
+    while(1){
+    	ap_main();
+ 80005ce:	f7ff fe03 	bl	80001d8 <ap_main>
+ 80005d2:	e7fc      	b.n	80005ce <main+0x8>
+
+080005d4 <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+ 80005d4:	480d      	ldr	r0, [pc, #52]	@ (800060c <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+ 80005d6:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+ 80005d8:	f3af 8000 	nop.w
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+ 80005dc:	480c      	ldr	r0, [pc, #48]	@ (8000610 <LoopForever+0x6>)
+  ldr r1, =_edata
+ 80005de:	490d      	ldr	r1, [pc, #52]	@ (8000614 <LoopForever+0xa>)
+  ldr r2, =_sidata
+ 80005e0:	4a0d      	ldr	r2, [pc, #52]	@ (8000618 <LoopForever+0xe>)
+  movs r3, #0
+ 80005e2:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+ 80005e4:	e002      	b.n	80005ec <LoopCopyDataInit>
+
+080005e6 <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+ 80005e6:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+ 80005e8:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+ 80005ea:	3304      	adds	r3, #4
+
+080005ec <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+ 80005ec:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+ 80005ee:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+ 80005f0:	d3f9      	bcc.n	80005e6 <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+ 80005f2:	4a0a      	ldr	r2, [pc, #40]	@ (800061c <LoopForever+0x12>)
+  ldr r4, =_ebss
+ 80005f4:	4c0a      	ldr	r4, [pc, #40]	@ (8000620 <LoopForever+0x16>)
+  movs r3, #0
+ 80005f6:	2300      	movs	r3, #0
+  b LoopFillZerobss
+ 80005f8:	e001      	b.n	80005fe <LoopFillZerobss>
+
+080005fa <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+ 80005fa:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+ 80005fc:	3204      	adds	r2, #4
+
+080005fe <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+ 80005fe:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+ 8000600:	d3fb      	bcc.n	80005fa <FillZerobss>
+
+/* Call static constructors */
+  bl __libc_init_array
+ 8000602:	f000 f811 	bl	8000628 <__libc_init_array>
+/* Call the application's entry point.*/
+  bl main
+ 8000606:	f7ff ffde 	bl	80005c6 <main>
+
+0800060a <LoopForever>:
+
+LoopForever:
+  b LoopForever
+ 800060a:	e7fe      	b.n	800060a <LoopForever>
+  ldr   r0, =_estack
+ 800060c:	20020000 	.word	0x20020000
+  ldr r0, =_sdata
+ 8000610:	20000000 	.word	0x20000000
+  ldr r1, =_edata
+ 8000614:	20000040 	.word	0x20000040
+  ldr r2, =_sidata
+ 8000618:	08000690 	.word	0x08000690
+  ldr r2, =_sbss
+ 800061c:	20000040 	.word	0x20000040
+  ldr r4, =_ebss
+ 8000620:	20000080 	.word	0x20000080
+
+08000624 <ADC_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+ 8000624:	e7fe      	b.n	8000624 <ADC_IRQHandler>
+	...
+
+08000628 <__libc_init_array>:
+ 8000628:	b570      	push	{r4, r5, r6, lr}
+ 800062a:	4d0d      	ldr	r5, [pc, #52]	@ (8000660 <__libc_init_array+0x38>)
+ 800062c:	4c0d      	ldr	r4, [pc, #52]	@ (8000664 <__libc_init_array+0x3c>)
+ 800062e:	1b64      	subs	r4, r4, r5
+ 8000630:	10a4      	asrs	r4, r4, #2
+ 8000632:	2600      	movs	r6, #0
+ 8000634:	42a6      	cmp	r6, r4
+ 8000636:	d109      	bne.n	800064c <__libc_init_array+0x24>
+ 8000638:	4d0b      	ldr	r5, [pc, #44]	@ (8000668 <__libc_init_array+0x40>)
+ 800063a:	4c0c      	ldr	r4, [pc, #48]	@ (800066c <__libc_init_array+0x44>)
+ 800063c:	f000 f818 	bl	8000670 <_init>
+ 8000640:	1b64      	subs	r4, r4, r5
+ 8000642:	10a4      	asrs	r4, r4, #2
+ 8000644:	2600      	movs	r6, #0
+ 8000646:	42a6      	cmp	r6, r4
+ 8000648:	d105      	bne.n	8000656 <__libc_init_array+0x2e>
+ 800064a:	bd70      	pop	{r4, r5, r6, pc}
+ 800064c:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000650:	4798      	blx	r3
+ 8000652:	3601      	adds	r6, #1
+ 8000654:	e7ee      	b.n	8000634 <__libc_init_array+0xc>
+ 8000656:	f855 3b04 	ldr.w	r3, [r5], #4
+ 800065a:	4798      	blx	r3
+ 800065c:	3601      	adds	r6, #1
+ 800065e:	e7f2      	b.n	8000646 <__libc_init_array+0x1e>
+ 8000660:	08000688 	.word	0x08000688
+ 8000664:	08000688 	.word	0x08000688
+ 8000668:	08000688 	.word	0x08000688
+ 800066c:	0800068c 	.word	0x0800068c
+
+08000670 <_init>:
+ 8000670:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000672:	bf00      	nop
+ 8000674:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000676:	bc08      	pop	{r3}
+ 8000678:	469e      	mov	lr, r3
+ 800067a:	4770      	bx	lr
+
+0800067c <_fini>:
+ 800067c:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 800067e:	bf00      	nop
+ 8000680:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000682:	bc08      	pop	{r3}
+ 8000684:	469e      	mov	lr, r3
+ 8000686:	4770      	bx	lr

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<item key="replaceBarOpen" value="true"/>
+	<list key="searchhistory">
+		<item value="UART"/>
+		<item value="cnt"/>
+		<item value="rx_buffer"/>
+		<item value="evt"/>
+		<item value="stopWatch"/>
+		<item value="stopWatchData"/>
+		<item value="SystemCoreClock"/>
+		<item value="HAL_TIM_Base_Start_IT"/>
+		<item value="humidity"/>
+		<item value="&amp;&amp;"/>
+		<item value="controlData"/>
+		<item value="FND_WriteDp"/>
+	</list>
+	<list key="replacehistory">
+		<item value="timeWatch"/>
+		<item value="timeWatchData"/>
+		<item value="||"/>
+	</list>
+	<section name="org.eclipse.ui.texteditor.GotoLineAction$GotoLineDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="403"/>
+		<item key="DIALOG_Y_ORIGIN" value="567"/>
+	</section>
+</section>

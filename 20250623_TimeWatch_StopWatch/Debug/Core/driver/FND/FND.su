@@ -1,0 +1,6 @@
+../Core/driver/FND/FND.c:52:6:FND_WriteData	16	static
+../Core/driver/FND/FND.c:57:10:FND_ReadData	4	static
+../Core/driver/FND/FND.c:62:6:FND_DispData	8	static
+../Core/driver/FND/FND.c:99:6:FND_DispOn	16	static
+../Core/driver/FND/FND.c:104:6:FND_DispOffAll	16	static
+../Core/driver/FND/FND.c:110:6:FND_DispDigit	32	static
